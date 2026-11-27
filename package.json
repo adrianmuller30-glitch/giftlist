@@ -1,0 +1,11 @@
+{
+  "name": "darkovy-seznam",
+  "version": "1.0.0",
+  "description": "Vánoční dárkový seznam",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "giftlist",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vanocni seznam danu",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}

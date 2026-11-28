@@ -1,0 +1,51 @@
+/* compare.css – styly pro okno s porovnáním cen (načítá se po style.css) */
+.modal:has(.cmp) { max-width: 560px; }
+
+.cmp-photo { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; height: 170px; display: flex; align-items: center; justify-content: center; padding: 12px; margin: 4px 0 14px; }
+.cmp-photo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.cmp-title { font-size: 1.2rem; line-height: 1.3; margin: 0; padding: 0 36px 0 0; overflow-wrap: anywhere; }
+.cmp-sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+.cmp-loading { text-align: center; color: var(--muted); padding: 28px 0; }
+
+.cmp-price-card { background: var(--pill); border-radius: 14px; padding: 16px 18px 18px; margin: 14px 0 6px; text-align: center; }
+.cmp-from { font-size: 0.85rem; color: var(--muted); }
+.cmp-big { font-size: 2.1rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+.cmp-where { font-size: 0.9rem; color: var(--muted); margin: 2px 0 14px; }
+.cmp-where strong { color: var(--text); }
+.cmp-buy { font-size: 1rem; }
+.cmp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.cmp-chip { font-size: 0.8rem; padding: 5px 12px; border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--line); }
+.cmp-chip.good { background: #dcf3e4; color: #14532d; border-color: #bfe6cd; font-weight: 600; }
+
+.cmp-h { font-size: 0.95rem; margin: 20px 0 8px; }
+.cmp-bars { display: grid; gap: 8px; }
+.cmp-bar { display: grid; grid-template-columns: minmax(70px, 110px) 1fr auto; gap: 10px; align-items: center; font-size: 0.85rem; }
+.cmp-shop { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.cmp-track { display: block; height: 14px; background: var(--pill); border-radius: 999px; overflow: hidden; }
+.cmp-fill { display: block; height: 100%; background: var(--sage); border-radius: 999px; }
+.cmp-bar.best .cmp-fill { background: var(--green); }
+.cmp-bar.best .cmp-shop, .cmp-bar.best .cmp-price { color: var(--green); }
+.cmp-price { white-space: nowrap; }
+
+.cmp-offers { display: grid; gap: 8px; }
+.cmp-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 14px; }
+.cmp-offer.best { border-color: var(--sage); background: var(--pill); }
+.cmp-offer-main { display: flex; flex-direction: column; min-width: 0; }
+.cmp-offer-shop { font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; }
+.cmp-offer-price { font-weight: 800; }
+.cmp-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: var(--green); color: #fff; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+.cmp-note { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+.cmp-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cmp-add { margin-top: 16px; }
+
+@media (max-width: 768px) {
+    .cmp-photo { height: 140px; }
+    .cmp-big { font-size: 1.8rem; }
+    .cmp-offer .btn { width: auto; padding: 8px 12px; }
+    .cmp-more .btn { width: auto; flex: 1 1 calc(50% - 4px); }
+}
+
+/* Dárky v seznamu (i ve sdíleném) jsou klikací – otevřou porovnání cen */
+.rows .row-main, .rows .row-img, .rows .row-price { cursor: pointer; }
+.rows .row-main::after { content: 'Zobrazit ceny a kde koupit →'; display: block; font-size: 0.78rem; font-weight: 600; color: var(--sage); margin-top: 2px; }
+.rows .row-main:hover .row-title { text-decoration: underline; }
